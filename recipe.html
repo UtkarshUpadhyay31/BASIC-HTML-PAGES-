@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        *{ 
+           margin: 0;
+           padding: 0;
+           box-sizing: border-box;
+         }
+         .container{
+            height: 100%;
+            width: 100%;
+            overflow-x: none;
+            background: #EEAECA;
+            background: radial-gradient(circle, rgba(238, 174, 202, 1) 0%, rgba(148, 187, 233, 1) 100%);
+         }
+         .navcontainer{
+            width: 100%;
+            background: #2A7B9B;
+            background: linear-gradient(90deg, rgba(42, 123, 155, 1) 0%, rgba(87, 199, 133, 1) 50%, rgba(237, 221, 83, 1) 100%);
+            min-height: 80px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+         }
+         nav{
+            width: 100%;
+         }
+      
+.navitems {
+  display: flex;
+  gap: 40px;           
+  align-items: center; 
+  margin: 0;            
+  padding: 0;
+}
+
+
+.navitems a {
+  display: inline-block;   
+  text-decoration: none;
+  font-size: 1.8rem;
+  color: rgb(95, 40, 40);
+  padding: 6px 4px;
+}
+
+         #navlists{
+            width: 100%;
+            list-style: none;
+            font-size: 2.5rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+         }
+         #navlogo{
+            font-size: 2.8rem;
+         }
+    </style>
+</head>
+<body>
+    <div class="container"> 
+      <header>
+        <div class="navcontainer">
+           <nav> 
+               <ul id="navlists">
+                   <li> <p>CodewithUtkarsh</p></li>
+                   <li> <div class="navitems">
+                    <a href="#">Introduction</a>
+                    <a href="#">Contacts</a>
+                    <a href="#">About Us</a>
+                    <a href="#">Services</a>
+                   </div></li>
+               </ul>
+           </nav>
+    </div></header>
+        <div class="contentbox">
+           
+        </div>
+        <div class="footer">
+
+        </div>
+    </div>
+</body>
+</html>

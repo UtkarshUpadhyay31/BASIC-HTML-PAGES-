@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SALEFORCE UI</title>
+    <link
+    href="https://cdn.jsdelivr.net/npm/remixicon@4.5.0/fonts/remixicon.css"
+    rel="stylesheet"/>
+    <style>
+         *{
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+    }
+    html, body {
+        height: 100%;   /* ✅ required for % heights */
+        width: 100%;
+    }
+   
+    #main{
+        height: 100%;
+        width: 100%;
+    }
+    #header{
+        height: 10%;
+        width: 100%;
+        position:fixed;
+        top: 0;
+        left: 0;
+        display: flex;
+        align-items: center;
+        justify-content:space-evenly;
+        background-color: white;
+    }
+    #logo{
+        height: 70%;
+        margin-left: 30px;
+    }
+    #logo img{
+        width: 100%;
+        height: 100%;
+        object-fit:cover;
+    }
+    .texts{
+        margin: 20px;
+        color: rgb(5, 5, 153);
+        display: flex;
+        font-size: medium;
+        text-align: left;
+        cursor: pointer;
+    }
+    .texts:hover{
+         color: rgb(8, 182, 240);
+    }
+    #contactdetails{
+        margin-left: 40px;
+        color: rgb(5, 5, 153);
+        text-align: right;
+    }
+    .icons{
+        padding: 10px;
+        border-radius: 50%;
+        text-align: right;
+        cursor: pointer;
+    }
+    .icons:hover{
+         background: lightblue;
+    }
+    #login{
+        display: flex;
+        align-items: center;
+        gap: 5px;
+        padding: 10px;
+        border-radius: 50px; 
+        text-align:right;
+        cursor: pointer;
+    }
+    #login:hover{
+         background: lightblue;
+    }
+    #try{
+        background: green;
+        padding: 10px 20px;
+        color: white;
+        border-radius: 5px;
+        cursor: pointer;
+    }
+    #try:hover{
+        background: rgb(1, 50, 1);
+    }
+    #fakeheader{
+        background-color:white;
+        height: 10%;
+        width: 100%;
+    }
+    #page1{
+         height: 90%;
+         width: 100%;
+         background: rgb(237, 232, 231);   
+    }
+    #strip{ 
+        width: 100%;
+        height: 8%;
+        background: rgb(85, 85, 212);
+        color: white;
+        align-items: center;
+        display: flex;
+        justify-content: center;
+    }
+    #strip u{ 
+        font-weight: lighter;
+        margin: 30px;
+    }
+  #content {
+    width: 100%;
+    height: 76%;
+    display: flex;
+    background-image: url("https://wp.sfdcdigital.com/en-in/wp-content/uploads/sites/21/2025/08/Frame-2-1-1.png?resize=2048,711");   /* ✅ add image */
+    background-size: cover;                    /* scale to fill */
+    background-position: center;               /* center image */
+    background-repeat: no-repeat;              /* no tiling */
+}
+
+    #box1{
+        height: 90%;
+        width: 50%;
+        margin :10px;
+        box-shadow: 0px 4px 10px lightblue;   /* ✅ fixed */
+        border-radius: 5px;
+    }
+    #box2{
+        height: 90%;
+        width: 50%;
+        margin :10px;
+        box-shadow: 0px 4px 10px lightblue;   /* ✅ fixed */
+        border-radius: 5px;
+        
+    }
+    #heading{
+        width: 100%;
+        height: 16%;
+        font-weight: 600;
+        color:rgb(11, 11, 130);
+        align-items: center;
+        display: flex;
+        justify-content: center;
+        background: white;
+        background-image: url("pb-hp-products-bg-2.webp"); /* ✅ correct file */
+        background-size: cover;      /* fill entire div */
+        background-position: center; /* center the image */
+        background-repeat: no-repeat;
+        overflow: hidden;
+    }
+    #box1 h1{
+        font-weight: 600;
+        color: rgb(3, 54, 90);
+        font-size: 50px ;
+        margin:30px 10px;   
+    }
+    #box1 p{
+        font-size: x-large;
+        margin: 30px 10px;
+        font-weight: lighter;
+    }
+    #buttons{
+        display: flex;
+    }
+    #button1{
+        text-align: center;
+        width: 23%;
+        margin: 10px;
+        padding: 10px 20px;
+        color: white;
+        background:rgb(50, 162, 200);
+        border-radius: 5px;
+        cursor: pointer;
+    }
+    #button1:hover{
+        background: rgb(2, 55, 72);
+    }
+    #button2{
+        width: 23%;
+        margin: 10px;
+        padding: 10px 20px;
+        color: rgb(50, 160, 200);
+        border:1px solid lightblue;
+        border-radius: 5px;
+        cursor: pointer;
+    }
+    #button2:hover{
+        background-color: lightblue;
+        color:rgb(4, 75, 99) ;
+        border-color:rgb(4, 75, 99) ;
+    }
+    #card{
+        width: 95%;
+        height: 75%;
+        display: flex;
+        justify-content: center;
+        border-radius: 5px;
+        margin: 30px 10px;
+        overflow: hidden;
+        align-items: center;
+    }
+  #card video {
+    height: 100%;
+    width: 100%;
+    border-radius: 15px;  /* adjust px value for more or less curve */
+    object-fit: cover;    /* ensures the video fills nicely */
+}
+
+    #ters{
+        width: 95%;
+        height: 10%;
+        border: solid rgb(219, 219, 234);
+        display: flex;
+        justify-content: center;
+        border-radius: 5px;
+        margin: 30px 10px;
+        overflow: hidden;
+        align-items: center;
+        color: rgb(50, 160, 200);
+    }
+    #page2{
+         height: 90%;
+         width: 100%;
+         background: white;
+         background-image: url("cloud.webp");
+          background-size: cover;      /* fill entire div */
+        background-position: center; /* center the image */
+        background-repeat: no-repeat;
+        overflow: hidden;
+        opacity: 0.6;
+    }
+    #footer{ 
+        background: white;
+    }
+    </style>
+</head>
+<body> 
+      <div id="main">
+        <div id="header">
+            <div id="logo"><img src="https://a.sfdcstatic.com/shared/images/c360-nav/salesforce-with-type-logo.svg" alt=""></div>
+            <div id="pro" class="texts"><p>Products</p></div>
+            <div id="pro1" class="texts"><p>Industries</p></div>
+            <div id="pro2" class="texts"><p>Customers</p></div>
+            <div id="pro3" class="texts"><p>Learnings</p></div>
+            <div id="pro4"  class="texts"><p>Support</p></div>
+            <div id="pro5"  class="texts"><p>More <i class="ri-arrow-down-s-line"></i></p></div>
+            <div id="contactdetails">
+              <p><u>Contact Us</u></p>
+              <p>0000-000-0000</p>
+            </div>
+            <div class="icons"><i class="ri-search-line"></i></div>
+            <div class="icons"><i class="ri-global-line"></i></div>
+            <div id="login"><i class="ri-user-3-fill"></i><p>Login</p></div>
+            <div id="try">Try For Free</div>
+        </div> 
+        <div id="fakeheader"></div> 
+        <div id="page1">
+            <div id="strip"><p> JUST ANNOUNCED: See why Gartner recognised Salesforce as a Leader in Customer Data Platforms. <u> Read the Reports</u></p></div>
+            <div id="content">
+                <div id="box1">
+                 <h1>Try Salesforce Starter Suite for free</h1>
+                 <p>Lorem ipsum dolor sit amet consectetur, adipisicing elit. Animi, minima sequi. Impedit laboriosam debitis rem molestiae, sed dignissimos minima quia!</p>
+                 <div id="buttons">
+                    <div id="button1">Start Free Trial</div>
+                    <div id="button2">Watch Demo</div>
+                 </div>    
+                </div>
+                <div id="box2">
+                    <div id="card"> 
+                        <video controls autoplay preload>
+                            <source src="VIDEO.mp4" type="video/mp4">
+                        </video>
+                    </div>
+                    <div id="ters"><h3>Lorem ipsum dolor sit amet consectetur Utkarsh .</h3></div>
+                </div>
+            </div>
+            <div id="heading"><h1>Learn what Salesforce products can do for you.</h1></div>
+        </div>
+        <div id="page2">
+        
+        </div>
+      </div>
+</body>
+</html>

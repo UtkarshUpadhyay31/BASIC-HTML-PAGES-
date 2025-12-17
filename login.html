@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Website Layout</title>
+    
+    <style>
+        *{
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+        }
+        html, body {
+            height: 100%;   /* ✅ required for % heights */
+            width: 100%;
+        }
+        body {
+            background: url('loginbg.jpg') no-repeat center center/cover;
+        }
+        .container {
+            height: 100%;
+            width: 100%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        table {
+            width: 90%;
+            border-collapse: collapse;
+            background-color: rgba(255, 255, 255, 0.8);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.25);
+            border-radius: 10px;
+            overflow: hidden;
+        }
+        th, td {
+            padding: 12px 15px;
+            text-align: left;
+            border-bottom: 1px solid #ddd;
+        }
+        th {
+            background-color: #FF9800;
+            color: white;
+        }
+        tr:hover {
+            background-color: #f1f1f1;
+        }
+        .login-img {
+            width: 80px;
+            height: auto;
+            border-radius: 5px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+        }
+        .add-to-cart-btn {
+            padding: 8px 12px;
+            background-color: #FF9800;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+        .add-to-cart-btn:hover {
+            background-color: #fb8c00;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <table>
+            <thead>
+                <tr>
+                    <th rowspan="2">Logo</th>
+                    <th colspan="5">WebSite Name</th>
+                </tr>
+                <tr>
+                    <th>Home</th>
+                    <th>Login</th>
+                    <th>Registration</th>
+                    <th>Catalogue</th>
+                    <th>Cart</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td rowspan="4"></td>
+                    <td>CSE</td>
+                    <td><img src="xml_bible.jpg" alt="XML Bible" class="login-img"></td>
+                    <td>
+                        Book:XMLBible<br>
+                        Author: Winston<br>
+                        Publication:Wiely
+                    </td>
+                    <td>$40.5</td>
+                    <td><button class="add-to-cart-btn">Add to cart</button></td>
+                </tr>
+                <tr>
+                    <td>ECE</td>
+                    <td><img src="ai_book.jpg" alt="Artificial Intelligence" class="login-img"></td>
+                    <td>
+                        Book : AI<br>
+                        Author:S.Russel<br>
+                        Publication:Princetonhall
+                    </td>
+                    <td>$63</td>
+                    <td><button class="add-to-cart-btn">Add to cart</button></td>
+                </tr>
+                <tr>
+                    <td>EEE</td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                </tr>
+                <tr>
+                    <td>CIVIL</td>
+                    <td><img src="java2_book.jpg" alt="Java2 Programming" class="login-img"></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</body>
+</html>

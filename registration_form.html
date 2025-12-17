@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Registration form</title>
+  <style>
+    body{
+        
+        text-align: center;
+    }
+    h1{
+        color: red;
+        background-color: rgb(11, 241, 45);
+    }
+    
+    .button1{
+            padding: 10px;
+            background-color: rgb(233, 16, 16);
+            border-color: red;
+            border-radius: 12px;
+            box-shadow: 5px 5px greenyellow;
+    }
+    .reset{
+            padding: 10px;
+            background-color: white;
+            border-color: red;
+            border-radius: 12px;
+            box-shadow: 2px 2px greenyellow;
+    }
+    .form-box {
+      background-color: rgb(103, 10, 191);
+      display: inline-block;
+      text-align: center;
+      border: 2px solid #444;
+      border-radius: 15px;
+      padding: 30px;
+      background-color: white;
+      box-shadow: 0 0 25px rgba(52, 226, 13, 0.8);
+      margin-top: 20px;}
+      .term{
+        color: rgb(243, 6, 6);
+      }
+     input[type="checkbox"] {
+  accent-color: rgb(7, 244, 7); 
+}
+
+     
+  </style>
+  
+</head>
+<body>  <div class="form-box">
+    <form>
+  <h1><span><marquee behavior="" direction="">Registration Form</marquee>  <span></span></h1>
+
+  
+    
+      <label for="username"><span class="colon">User Name :</span></label>
+      <input id="username" name="username " type="text" placeholder="Your name" required /> <Br><br>
+   
+
+   
+      <label for="email"><span class="colon">E-mail :</span></label>
+      <input id="email" name="email" type="email" placeholder="you@example.com" required /><br><BR>
+  
+
+    
+      <label for="password">Password :</label>
+      <input id="password" name="password" type="password" minlength="6" required /><br> <br>
+    
+
+      <label for="dob"><span class="colon">D.O.B. : </span></label>
+      <input id="dob" name="dob" type="date" required /><br><BR>
+   
+
+    
+      <label for="age"><span class="colon">Age : </span></label>
+      <input id="age" name="age" type="number" min="1" max="120" inputmode="numeric" /><br><BR>
+  
+      <label><span>Gender:-</span></label>
+        <label><input type="radio" name="gender" value="male" /> Male</label>
+        <label><input type="radio" name="gender" value="female" /> Female</label><br><br>
+
+      <label for="country>">Country : </label><select class="Country">
+          <option> Select a Country</option>
+          <option>INDIA</option>
+          <option> NEPAL </option>
+          <option>AMERICA</option>
+          <option>CHINA </option>
+          <option> BHUTAN</option>
+          <option> BANGLADESH</option>
+        </select><BR><BR>
+      
+   
+      <label for="bio"><span class="colon">Bio : </span></label>
+      <textarea id="bio" name="bio" placeholder="Write a short bio..."></textarea><br><br>
+ 
+
+
+      <label class="term"><span><a href="https://en.wikipedia.org/wiki/Dwayne_Bravo">Terms & Conditions :</a></span></label>
+      <label><input id="terms" name="terms" type="checkbox" required />
+        I agree to the Terms & Conditions
+      </label><br><br>
+  
+
+    
+      <button class="button1" type="submit">Submit</button>
+      <button class="button1" type="submit">Reset</button>
+  
+  </form></centre></div>
+</body>
+</html>

@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Traffic System Dashboard</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(to bottom right, #1E3A8A, #06B6D4);
+            color: #E0E0E0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 2rem;
+            flex-direction: column;
+            transition: background 0.5s ease;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1000px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .nav-tabs {
+            display: flex;
+            justify-content: center;
+            background-color: #1a202c;
+            border-radius: 12px;
+            padding: 0.5rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1), 0 1px 3px rgba(0, 0, 0, 0.08);
+        }
+
+        .nav-tab {
+            padding: 0.75rem 1.5rem;
+            cursor: pointer;
+            font-weight: 600;
+            color: #BDBDBD;
+            transition: all 0.3s ease;
+            border-radius: 8px;
+            text-decoration: none;
+        }
+
+        .nav-tab:hover {
+            background-color: #2d3748;
+            color: #E0E0E0;
+        }
+        
+        .nav-tab.active {
+            background: linear-gradient(45deg, #FF7B54, #F0A500);
+            color: white;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1), 0 1px 3px rgba(0, 0, 0, 0.08);
+        }
+        
+        .page-content {
+            width: 100%;
+            display: none;
+            animation: fadeIn 0.5s ease-in-out;
+        }
+
+        .page-content.active {
+            display: block;
+        }
+
+        .dashboard-grid {
+            width: 100%;
+            background-color: #1a202c;
+            border-radius: 12px;
+            padding: 1.5rem;
+            box-shadow: 0 10px 15px rgba(0, 0, 0, 0.2), 0 4px 6px rgba(0, 0, 0, 0.1);
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+            justify-items: center;
+        }
+        
+        .dashboard-item {
+            background: #2d3748;
+            border-radius: 8px;
+            padding: 1rem;
+            width: 100%;
+            text-align: center;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1), 0 1px 3px rgba(0, 0, 0, 0.08);
+        }
+
+        .dashboard-item:hover {
+            background: linear-gradient(to top right, #FF7B54, #FFB74D);
+            transform: translateY(-5px);
+            box-shadow: 0 10px 15px rgba(0, 0, 0, 0.3), 0 4px 6px rgba(0, 0, 0, 0.2);
+        }
+        
+        .dashboard-item h3 {
+            font-size: 1rem;
+            font-weight: 600;
+            color: #BDBDBD;
+        }
+
+        .dashboard-item p {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #E0E0E0;
+            margin-top: 0.5rem;
+        }
+
+        .signal-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1rem;
+            padding: 1rem;
+            background-color: #2d3748;
+            border-radius: 8px;
+            width: 100%;
+            margin-top: 1rem;
+        }
+
+        .signal-display {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .signal-light {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            border: 3px solid #5A5A5A;
+            margin: 0.5rem;
+            box-shadow: inset 0 0 10px rgba(0, 0, 0, 0.5);
+            animation: none;
+        }
+        
+        .red { background-color: #EF4444; }
+        .yellow { background-color: #FACC15; }
+        .green { background-color: #22C55E; }
+
+        .signal-display h4 {
+            font-size: 1.25rem;
+            font-weight: 600;
+            margin-top: 0.5rem;
+        }
+
+        .text-section {
+            background-color: #1a202c;
+            border-radius: 12px;
+            padding: 1.5rem;
+            box-shadow: 0 10px 15px rgba(0, 0, 0, 0.2), 0 4px 6px rgba(0, 0, 0, 0.1);
+            line-height: 1.75;
+        }
+
+        .image-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            margin-top: 1rem;
+            justify-content: center;
+        }
+
+        .image-container img {
+            max-width: 100%;
+            height: auto;
+            border-radius: 8px;
+        }
+        
+        .video-player {
+            position: relative;
+            width: 100%;
+            max-width: 600px;
+            margin-top: 1rem;
+            border-radius: 8px;
+            overflow: hidden;
+            background-color: #000;
+        }
+
+        .video-player .play-button {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 60px;
+            height: 60px;
+            background-color: rgba(255, 255, 255, 0.8);
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .video-player .play-button:hover {
+            transform: translate(-50%, -50%) scale(1.1);
+            background-color: rgba(255, 255, 255, 1);
+        }
+
+        .graph-container {
+            width: 100%;
+            background-color: #1a202c;
+            border-radius: 12px;
+            padding: 1.5rem;
+            box-shadow: 0 10px 15px rgba(0, 0, 0, 0.2), 0 4px 6px rgba(0, 0, 0, 0.1);
+            margin-top: 2rem;
+        }
+        
+        .graph-legend {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin-top: 1rem;
+            font-size: 0.875rem;
+        }
+        
+        .legend-item {
+            display: flex;
+            align-items: center;
+        }
+        
+        .legend-color {
+            width: 12px;
+            height: 12px;
+            border-radius: 3px;
+            margin-right: 0.5rem;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+    </style>
+</head>
+<body class="bg-gray-900 text-white">
+
+<div class="container">
+    <h1 class="text-3xl sm:text-4xl font-bold mb-6 text-center">Smart Traffic System</h1>
+
+    <!-- Nav-tabs now use anchor links -->
+    <div class="nav-tabs">
+        <div class="nav-tab active" data-page="page1">Dashboard</div>
+        <div class="nav-tab" data-page="page2">Solution Overview</div>
+        <div class="nav-tab" data-page="page3">Benefits</div>
+    </div>
+
+    <!-- Page 1: Dashboard -->
+    <div id="page1" class="page-content active">
+        <h2 class="text-2xl font-bold mt-8 mb-4">Live Dashboard</h2>
+        <div class="dashboard-grid">
+            <div class="dashboard-item">
+                <h3>Total Vehicles</h3>
+                <p id="totalVehicles">234</p>
+            </div>
+            <div class="dashboard-item">
+                <h3>Current Congestion</h3>
+                <p id="congestionLevel" class="text-yellow-400">Moderate</p>
+            </div>
+            <div class="dashboard-item">
+                <h3>North Lane</h3>
+                <p id="northLaneCount">10</p>
+            </div>
+            <div class="dashboard-item">
+                <h3>East Lane</h3>
+                <p id="eastLaneCount">15</p>
+            </div>
+            <div class="dashboard-item">
+                <h3>South Lane</h3>
+                <p id="southLaneCount">7</p>
+            </div>
+            <div class="dashboard-item">
+                <h3>West Lane</h3>
+                <p id="westLaneCount">2</p>
+            </div>
+        </div>
+
+        <h2 class="text-2xl font-bold mt-8 mb-4">Traffic Signals</h2>
+        <div class="dashboard-item !p-4">
+            <div class="signal-grid">
+                <div class="signal-display">
+                    <h4>North Lane</h4>
+                    <div class="signal-light red"></div>
+                </div>
+                <div class="signal-display">
+                    <h4>East Lane</h4>
+                    <div class="signal-light green"></div>
+                </div>
+                <div class="signal-display">
+                    <h4>South Lane</h4>
+                    <div class="signal-light red"></div>
+                </div>
+                <div class="signal-display">
+                    <h4>West Lane</h4>
+                    <div class="signal-light red"></div>
+                </div>
+            </div>
+        </div>
+        
+        <h2 class="text-2xl font-bold mt-8 mb-4">Live CCTV Feed</h2>
+        <div class="image-container">
+            <img src="https://placehold.co/400x250/333333/FFFFFF?text=Live+Feed+1" alt="CCTV live feed placeholder">
+            <img src="https://placehold.co/400x250/333333/FFFFFF?text=Live+Feed+2" alt="CCTV live feed placeholder">
+            <img src="https://placehold.co/400x250/333333/FFFFFF?text=Live+Feed+3" alt="CCTV live feed placeholder">
+            <img src="https://placehold.co/400x250/333333/FFFFFF?text=Live+Feed+4" alt="CCTV live feed placeholder">
+        </div>
+
+        <div class="graph-container">
+            <h3 class="text-xl font-bold text-center mb-4">Daily Traffic Volume by Lane</h3>
+            <svg viewBox="0 0 500 300" class="w-full h-auto">
+                <g class="graph-axes" stroke="#9E9E9E" stroke-width="2">
+                    <line x1="50" y1="250" x2="450" y2="250" />
+                    <line x1="50" y1="250" x2="50" y2="50" />
+                </g>
+                
+                <!-- Axis Labels -->
+                <text x="45" y="255" text-anchor="end" font-size="12" fill="#BDBDBD">0</text>
+                <text x="45" y="200" text-anchor="end" font-size="12" fill="#BDBDBD">2500</text>
+                <text x="45" y="150" text-anchor="end" font-size="12" fill="#BDBDBD">5000</text>
+                <text x="45" y="100" text-anchor="end" font-size="12" fill="#BDBDBD">7500</text>
+                <text x="45" y="55" text-anchor="end" font-size="12" fill="#BDBDBD">10000</text>
+                <text x="125" y="265" text-anchor="middle" font-size="12" fill="#BDBDBD">North Lane</text>
+                <text x="250" y="265" text-anchor="middle" font-size="12" fill="#BDBDBD">East Lane</text>
+                <text x="375" y="265" text-anchor="middle" font-size="12" fill="#BDBDBD">South Lane</text>
+
+                <!-- Bars for daily traffic volume -->
+                <rect x="100" y="125" width="50" height="125" fill="#EF4444" rx="5" />
+                <rect x="225" y="100" width="50" height="150" fill="#F0A500" rx="5" />
+                <rect x="350" y="150" width="50" height="100" fill="#22C55E" rx="5" />
+            </svg>
+        </div>
+        
+        <div class="graph-container">
+            <h3 class="text-xl font-bold text-center mb-4">Traffic Flow Over 24 Hours</h3>
+            <svg viewBox="0 0 500 300" class="w-full h-auto">
+                <g class="graph-axes" stroke="#9E9E9E" stroke-width="2">
+                    <line x1="50" y1="250" x2="450" y2="250" />
+                    <line x1="50" y1="250" x2="50" y2="50" />
+                </g>
+                
+                <!-- Axis Labels -->
+                <text x="45" y="255" text-anchor="end" font-size="12" fill="#BDBDBD">0</text>
+                <text x="45" y="150" text-anchor="end" font-size="12" fill="#BDBDBD">5k</text>
+                <text x="45" y="55" text-anchor="end" font-size="12" fill="#BDBDBD">10k</text>
+                <text x="110" y="265" text-anchor="middle" font-size="12" fill="#BDBDBD">3h</text>
+                <text x="170" y="265" text-anchor="middle" font-size="12" fill="#BDBDBD">6h</text>
+                <text x="230" y="265" text-anchor="middle" font-size="12" fill="#BDBDBD">9h</text>
+                <text x="290" y="265" text-anchor="middle" font-size="12" fill="#BDBDBD">12h</text>
+                <text x="350" y="265" text-anchor="middle" font-size="12" fill="#BDBDBD">15h</text>
+                <text x="410" y="265" text-anchor="middle" font-size="12" fill="#BDBDBD">18h</text>
+                <text x="470" y="265" text-anchor="middle" font-size="12" fill="#BDBDBD">21h</text>
+
+                <!-- Bars for hourly traffic volume (realistic pattern) -->
+                <rect x="80" y="225" width="40" height="25" fill="#F0A500" rx="5" />
+                <rect x="140" y="150" width="40" height="100" fill="#FFB74D" rx="5" />
+                <rect x="200" y="75" width="40" height="175" fill="#EF4444" rx="5" />
+                <rect x="260" y="175" width="40" height="75" fill="#22C55E" rx="5" />
+                <rect x="320" y="125" width="40" height="125" fill="#FACC15" rx="5" />
+                <rect x="380" y="50" width="40" height="200" fill="#FF7B54" rx="5" />
+                <rect x="440" y="200" width="40" height="50" fill="#60A5FA" rx="5" />
+            </svg>
+        </div>
+    </div>
+
+    <!-- Page 2: Solution Overview -->
+    <div id="page2" class="page-content">
+        <h2 class="text-2xl font-bold mt-8 mb-4">Solution Overview</h2>
+        <div class="text-section">
+            <div class="video-player">
+                <img src="https://placehold.co/600x400/000000/FFFFFF?text=System+Demo+Video" alt="Video demo placeholder">
+                <div class="play-button">
+                    <svg class="w-8 h-8 text-black" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
+                        <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM9.555 7.168A1 1 0 008 8v4a1 1 0 001.555.832l3-2a1 1 0 000-1.664l-3-2z" clip-rule="evenodd"></path>
+                    </svg>
+                </div>
+            </div>
+            <p class="mt-4">The Smart Traffic Management System is designed to address urban congestion and traffic inefficiency. It utilizes a combination of CCTV cameras and AI-powered image processing to dynamically manage traffic flow at intersections. The system's core features include:</p>
+            <ul class="list-disc list-inside mt-4 space-y-2">
+                <li><b>Real-time Traffic Monitoring:</b> CCTV cameras provide live video feeds, allowing the system to accurately detect vehicles and assess traffic density.</li>
+                <li><b>AI-Powered Analysis:</b> Using algorithms like OpenCV and YOLO, the system performs real-time vehicle detection and calculates traffic load for each lane.</li>
+                <li><b>Adaptive Signal Control:</b> Traffic light timers are no longer fixed. The system adjusts green and red signal durations based on the real-time demand of each lane, ensuring that lanes with more congestion receive more green time to clear vehicles faster.</li>
+                <li><b>Emergency Vehicle Priority:</b> Equipped with RFID technology, emergency vehicles like ambulances and fire trucks can automatically signal their approach, and the system will grant them immediate passage by turning all relevant lights green.</li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- Page 3: Benefits -->
+    <div id="page3" class="page-content">
+        <h2 class="text-2xl font-bold mt-8 mb-4">Benefits of the System</h2>
+        <div class="text-section">
+            <p>Implementing a smart traffic management system offers numerous benefits for cities and commuters alike:</p>
+            <ul class="list-disc list-inside mt-4 space-y-2">
+                <li><b>Improved Traffic Flow:</b> By reducing idle time at signals and dynamically adjusting to traffic patterns, the system significantly cuts down on congestion and travel time.</li>
+                <li><b>Enhanced Road Safety:</b> Prioritizing emergency vehicles is crucial for saving lives and improving response times.</li>
+                <li><b>Reduced Environmental Impact:</b> Less time spent idling in traffic means lower fuel consumption and a reduction in carbon emissions, contributing to a greener city.</li>
+                <li><b>Cost-Effective Solution:</b> The system can be integrated with existing CCTV infrastructure, making it a more economical choice compared to installing entirely new sensor-based systems.</li>
+                <li><b>Data-Driven Urban Planning:</b> The collected traffic data can be stored and analyzed to inform better city planning and infrastructure decisions.</li>
+            </ul>
+        </div>
+        
+        <div class="graph-container">
+            <h3 class="text-xl font-bold text-center mb-4">AI-Based Systems vs. Traditional Traffic Lights</h3>
+            <svg viewBox="0 0 500 300" class="w-full h-auto">
+                <g class="graph-axes" stroke="#9E9E9E" stroke-width="2">
+                    <line x1="50" y1="250" x2="450" y2="250" />
+                    <line x1="50" y1="250" x2="50" y2="50" />
+                </g>
+                
+                <!-- Axis Labels -->
+                <text x="50" y="270" text-anchor="middle" font-size="12" fill="#BDBDBD">Higher</text>
+                <text x="50" y="235" text-anchor="middle" font-size="12" fill="#BDBDBD">Lower</text>
+                <text x="125" y="265" text-anchor="middle" font-size="12" fill="#BDBDBD">Fuel</text>
+                <text x="125" y="280" text-anchor="middle" font-size="12" fill="#BDBDBD">Consumption</text>
+                <text x="250" y="265" text-anchor="middle" font-size="12" fill="#BDBDBD">Traffic</text>
+                <text x="250" y="280" text-anchor="middle" font-size="12" fill="#BDBDBD">Congestion</text>
+                <text x="375" y="265" text-anchor="middle" font-size="12" fill="#BDBDBD">Pollution</text>
+                <text x="375" y="280" text-anchor="middle" font-size="12" fill="#BDBDBD">Levels</text>
+
+                <!-- Traditional System Bars (Red) -->
+                <rect x="100" y="100" width="50" height="150" fill="#FF7B54" rx="5" />
+                <rect x="225" y="100" width="50" height="150" fill="#FF7B54" rx="5" />
+                <rect x="350" y="100" width="50" height="150" fill="#FF7B54" rx="5" />
+
+                <!-- AI System Bars (Green) -->
+                <rect x="150" y="225" width="50" height="25" fill="#22C55E" rx="5" />
+                <rect x="275" y="225" width="50" height="25" fill="#22C55E" rx="5" />
+                <rect x="400" y="225" width="50" height="25" fill="#22C55E" rx="5" />
+            </svg>
+            <div class="graph-legend">
+                <div class="legend-item">
+                    <span class="legend-color" style="background-color: #FF7B54;"></span>
+                    Traditional System
+                </div>
+                <div class="legend-item">
+                    <span class="legend-color" style="background-color: #22C55E;"></span>
+                    AI-Based System
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    document.addEventListener('DOMContentLoaded', () => {
+        const navTabs = document.querySelectorAll('.nav-tab');
+        const pageContents = document.querySelectorAll('.page-content');
+
+        function showPage(pageId) {
+            navTabs.forEach(tab => {
+                tab.classList.remove('active');
+            });
+            pageContents.forEach(p => {
+                p.classList.remove('active');
+            });
+
+            const activeTab = document.querySelector(`.nav-tab[data-page="${pageId}"]`);
+            if (activeTab) {
+                activeTab.classList.add('active');
+            }
+            const activePage = document.getElementById(pageId);
+            if (activePage) {
+                activePage.classList.add('active');
+            }
+        }
+
+        navTabs.forEach(tab => {
+            tab.addEventListener('click', () => {
+                showPage(tab.dataset.page);
+            });
+        });
+
+        // Show the initial page on load
+        showPage('page1');
+    });
+</script>

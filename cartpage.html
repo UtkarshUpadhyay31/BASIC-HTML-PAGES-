@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Your Shopping Cart</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 20px;
+            background-color: #f4f4f4;
+            color: #333;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background-color: #fff;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+        }
+
+        h1 {
+            text-align: center;
+            color: #555;
+        }
+
+        .cart-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid #ccc;
+            padding: 10px 0;
+        }
+
+        .item-info {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .item-details {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .item-title {
+            font-weight: bold;
+        }
+
+        .item-price {
+            color: #777;
+            font-size: 0.9em;
+        }
+
+        .item-quantity {
+            text-align: right;
+            font-size: 0.9em;
+            color: #555;
+        }
+
+        .cart-summary {
+            margin-top: 20px;
+            padding-top: 15px;
+            border-top: 2px solid #333;
+            text-align: right;
+        }
+
+        .summary-row {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 5px;
+        }
+
+        .total-row {
+            font-size: 1.2em;
+            font-weight: bold;
+            margin-top: 10px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h1>Your Shopping Cart</h1>
+
+        <!-- Cart Items -->
+        <div class="cart-items">
+            <!-- Item 1 -->
+            <div class="cart-item">
+                <div class="item-info">
+                    <img src="pb-hp-products-bg-2.webp" alt="Black laptop backpack standing upright with padded shoulder straps, front zipper pocket, and subtle brand logo, placed on a wooden table in a softly lit room, creating a practical and neutral atmosphere" style="width: 80px; height: 80px;">
+                    <div class="item-details">
+                        <span class="item-title">Laptop Backpack</span>
+                        <span class="item-price">Price: ₹4999</span>
+                    </div>
+                </div>
+                <div class="item-quantity">
+                    <span>Quantity: 1</span>
+                </div>
+            </div>
+
+            <!-- Item 2 -->
+            <div class="cart-item">
+                <div class="item-info">
+                    <img src="images.jpg" alt="Product Image" style="width: 80px; height: 80px;">
+                    <div class="item-details">
+                        <span class="item-title">Wireless Mouse</span>
+                        <span class="item-price">Price: ₹2550</span>
+                    </div>
+                </div>
+                <div class="item-quantity">
+                    <span>Quantity: 2</span>
+                </div>
+            </div>
+
+            <!-- Item 3 -->
+            <div class="cart-item">
+                <div class="item-info">
+                    <img src="cloud.webp" alt="Silver external hard drive resting on a white surface, USB cable attached, surrounded by soft lighting in a clean workspace, conveying a calm and organized atmosphere" style="width: 80px; height: 80px;">
+                    <div class="item-details">
+                        <span class="item-title">External Hard Drive</span>
+                        <span class="item-price">Price: ₹7900</span>
+                    </div>
+                </div>
+                <div class="item-quantity">
+                    <span>Quantity: 1</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Cart Summary -->
+        <div class="cart-summary">
+            <div class="summary-row">
+                <span>Subtotal:</span>
+                <span>₹15449</span>
+            </div>
+            <div class="summary-row">
+                <span>Shipping (Flat Rate):</span>
+                <span>₹50</span>
+            </div>
+            <div class="summary-row total-row">
+                <span>Total:</span>
+                <span>₹15499</span>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MEDIUM UI</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html, body {
+            min-height: 100vh;
+            width: 100%;
+            background: url('Untitled design.png') no-repeat center center/cover;
+            background-color: #FAF3E0;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .container {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .navcontainer {
+            width: 100%;
+            background: #FAF3E0;
+            border-bottom: 1px solid #000;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+        }
+
+        nav {
+            width: 100%;
+        }
+
+        .navitems {
+            display: flex;
+            gap: 40px;
+            align-items: center;
+            margin: 1px;
+            padding: 30px;
+        }
+
+        .navitems a {
+            display: inline-block;
+            text-decoration: none;
+            color: rgb(4, 4, 4);
+            padding: 6px 4px;
+        }
+
+        #navlists {
+            width: 100%;
+            list-style: none;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        #navlists h1 {
+            margin-left: 196px;
+            font-family: Charter, 'Bitstream Charter', 'Sitka Text', Cambria, serif;
+        }
+
+        #getstarted {
+            border: 1px solid black;
+            background: black;
+            color: white;
+            border-radius: 30px;
+            margin: 2px;
+            padding: 8px;
+        }
+
+        #container2 {
+            margin: 200px;
+            font-family: sohne, 'Helvetica Neue', sans-serif;
+            font-size: 5.2rem;
+            font-weight: 400;
+        }
+
+        #container3 {
+            margin-left: 2px;
+            font-family: sohne, 'Helvetica Neue', sans-serif;
+            font-size: 1.5rem;
+        }
+
+        #startreading {
+            border: 1px solid black;
+            background: black;
+            color: white;
+            border-radius: 30px;
+            width: 23%;
+            margin: 10px;
+            padding: 8px;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            position: relative;
+        }
+
+        .navitems1 {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+            margin: 1px;
+            padding: 30px;
+        }
+
+        .navitems1 a {
+            display: inline-block;
+            text-decoration: none;
+            color: rgb(4, 4, 4);
+            padding: 6px 4px;
+        }
+
+        footer {
+            border-top: 1px solid #000;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="navcontainer">
+                <nav>
+                    <ul id="navlists">
+                        <li><h1>Medium</h1></li>
+                        <li>
+                            <div class="navitems">
+                                <a href="#">Our Story</a>
+                                <a href="#">Membership</a>
+                                <a href="#">Write</a>
+                                <a href="#">Sign in</a>
+                                <div id="getstarted">Get Started</div>
+                            </div>
+                        </li>
+                    </ul>
+                </nav>
+            </div>
+        </header>
+        <div id="container2">
+            <p>Human<br>stories & ideas</p>
+            <div id="container3">
+                <p>A Place to read, write and deepen your understanding</p>
+                <br><br>
+                <div id="startreading">Start Reading</div>
+            </div>
+        </div>
+    </div>
+    <footer>
+        <div class="navcontainer">
+           <centre><ul id="navlists">
+                <li>
+                    <div class="navitems1">
+                        <a href="#">Help</a>
+                        <a href="#">Status</a>
+                        <a href="#">About</a>
+                        <a href="#">Careers</a>
+                        <a href="#">Press</a>
+                        <a href="#">Blog</a>
+                        <a href="#">Privacy</a>
+                        <a href="#">Rules</a>
+                        <a href="#">Terms</a>
+                        <a href="#">Text to Speech</a>
+                    </div>
+                </li>
+            </ul></centre>
+        </div>
+    </footer>
+</body>
+</html>

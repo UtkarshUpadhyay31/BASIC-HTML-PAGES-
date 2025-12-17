@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Catalogue</title>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&display=swap" rel="stylesheet">
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: 'Montserrat', Arial, sans-serif;
+      background: linear-gradient(120deg, #f6d365 0%, #fda085 100%);
+      min-height: 100vh;
+    }
+    .catalogue-container {
+      max-width: 1200px;
+      margin: 40px auto;
+      padding: 0 24px;
+    }
+    .catalogue-title {
+      text-align: center;
+      font-size: 2.8rem;
+      font-weight: 700;
+      color: #ff0000; /* changed title color to red */
+      letter-spacing: 2px;
+      margin-bottom: 40px;
+      text-shadow: 0 4px 24px rgba(236, 62, 14, 0.6);
+      /* removed gradient text clipping so the color shows as solid red */
+    }
+    .catalogue-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 32px;
+    }
+    .catalogue-card {
+      background: rgba(255,255,255,0.95);
+      border-radius: 1.2rem;
+      box-shadow: 0 8px 32px #fda08544;
+      overflow: hidden;
+      transition: transform 0.25s, box-shadow 0.25s;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      min-height: 420px;
+    }
+    .catalogue-card:hover {
+      transform: translateY(-8px) scale(1.04);
+      box-shadow: 0 16px 48px #fda08588;
+    }
+    .catalogue-img {
+      width: 100%;
+      height: 200px;
+      object-fit: cover;
+      border-top-left-radius: 1.2rem;
+      border-top-right-radius: 1.2rem;
+      box-shadow: 0 2px 12px #fda08533;
+    }
+    .catalogue-content {
+      padding: 24px 20px 16px 20px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .catalogue-title-item {
+      font-size: 1.4rem;
+      font-weight: 700;
+      color: #fda085;
+      margin-bottom: 10px;
+      letter-spacing: 1px;
+    }
+    .catalogue-desc {
+      font-size: 1rem;
+      color: #333;
+      margin-bottom: 18px;
+      line-height: 1.6;
+    }
+    .catalogue-price {
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: #f6d365;
+      margin-bottom: 10px;
+    }
+    .catalogue-btn {
+      background: linear-gradient(90deg, #fda085, #f6d365);
+      color: #fff;
+      border: none;
+      border-radius: 0.7rem;
+      padding: 10px 0;
+      font-size: 1.1rem;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 2px 8px #fda08544;
+      transition: background 0.2s, transform 0.2s;
+      width: 100%;
+    }
+    .catalogue-btn:hover {
+      background: linear-gradient(90deg, #f6d365, #fda085);
+      transform: scale(1.05);
+    }
+    @media (max-width: 700px) {
+      .catalogue-title {
+        font-size: 2rem;
+      }
+      .catalogue-content {
+        padding: 16px 10px 10px 10px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="catalogue-container">
+    <div class="catalogue-title">Our Exclusive Catalogue</div>
+    <div class="catalogue-grid">
+      <div class="catalogue-card">
+        <img src="https://images.unsplash.com/photo-1519125323398-675f0ddb6308?auto=format&fit=crop&w=400&q=80" alt="Product 1" class="catalogue-img">
+        <div class="catalogue-content">
+          <div>
+            <div class="catalogue-title-item">Elegant Watch</div>
+            <div class="catalogue-desc">A timeless piece with a modern twist. Water-resistant, stainless steel, and perfect for any occasion.</div>
+          </div>
+          <div>
+            <div class="catalogue-price">$199</div>
+            <button class="catalogue-btn">Buy Now</button>
+          </div>
+        </div>
+      </div>
+      <div class="catalogue-card">
+        <img src="https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=400&q=80" alt="Product 2" class="catalogue-img">
+        <div class="catalogue-content">
+          <div>
+            <div class="catalogue-title-item">Designer Shoes</div>
+            <div class="catalogue-desc">Step out in style with our premium designer shoes. Crafted for comfort and elegance.</div>
+          </div>
+          <div>
+            <div class="catalogue-price">$149</div>
+            <button class="catalogue-btn">Buy Now</button>
+          </div>
+        </div>
+      </div>
+      <div class="catalogue-card">
+        <img src="https://images.unsplash.com/photo-1465101046530-73398c7f28ca?auto=format&fit=crop&w=400&q=80" alt="Product 3" class="catalogue-img">
+        <div class="catalogue-content">
+          <div>
+            <div class="catalogue-title-item">Smart Headphones</div>
+            <div class="catalogue-desc">Experience music like never before. Noise-cancelling, wireless, and ultra-lightweight.</div>
+          </div>
+          <div>
+            <div class="catalogue-price">$89</div>
+            <button class="catalogue-btn">Buy Now</button>
+          </div>
+        </div>
+      </div>
+      <div class="catalogue-card">
+        <img src="https://images.unsplash.com/photo-1512436991641-6745cdb1723f?auto=format&fit=crop&w=400&q=80" alt="Product 4" class="catalogue-img">
+        <div class="catalogue-content">
+          <div>
+            <div class="catalogue-title-item">Classic Backpack</div>
+            <div class="catalogue-desc">Durable, spacious, and stylish. Perfect for travel, work, or school.</div>
+          </div>
+          <div>
+            <div class="catalogue-price">$59</div>
+            <button class="catalogue-btn">Buy Now</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

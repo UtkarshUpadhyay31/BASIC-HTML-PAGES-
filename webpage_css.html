@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>CSS Selectors & Fonts (Beginner)</title>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&family=Merriweather:wght@400;700&family=Roboto+Mono:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+  body { font-family: 'Roboto', Arial, sans-serif; padding: 22px; background: rgb(252, 254, 255); color: #12202b; }
+
+      h1 { font-family: 'Merriweather', serif; color: #b91c1c; font-size: 32px; margin: 0 0 6px 0; }
+      #intro { color: #334155; font-size: 16px; margin-bottom: 16px; }
+
+      /* basic code style */
+      .code { font-family: 'Roboto Mono', monospace; background: #0b2533; color: #fff; padding: 3px 6px; border-radius: 4px; }
+
+      /* paragraphs inside example cards */
+      section.card p { color: #1b2833; line-height: 1.5; margin: 8px 0; }
+
+      /* form controls */
+      input[type="text"], input[type="email"] { padding: 8px; border-radius: 6px; border: 1px solid #e2e8f0; width: 220px; }
+
+      /* link states */
+      a { color: #2563eb; text-decoration: none; }
+      a:hover { color: #1d4ed8; text-decoration: underline; }
+
+      /* label example pseudo-element */
+      .label { position: relative; padding-left: 18px; }
+      .label::before { content: ''; width: 8px; height: 8px; background: #b91c1c; border-radius: 50%; position: absolute; left: 0; top: 6px; }
+
+      h2, h3 { color: #0b1220; margin: 14px 0 8px 0; }
+
+      [data-state="active"] { border-left: 4px solid #16a34a; padding-left: 10px; }
+
+      /* --- visual style examples --- */
+      .underline { text-decoration: underline; }
+      .overline { text-decoration: overline; }
+      .linethrough { text-decoration: line-through; }
+
+      .inline { display: inline; background: #fff4e6; padding: 2px 4px; }
+      .inline-block { display: inline-block; padding: 6px 8px; background: #f1f5f9; border-radius: 6px; }
+      .block { display: block; padding: 8px; background: #eef2ff; }
+
+      .text-upper { text-transform: uppercase; }
+      .text-cap { text-transform: capitalize; }
+      .text-smallcaps { font-variant: small-caps; }
+
+      .first-letter { font-size: 1.6em; font-weight: 700; color: #0b3d91; }
+
+      /* adjacent sibling: the element immediately following an h3 */
+      h3 + p { border-left: 3px solid #e6eef6; padding-left: 8px; }
+
+      /* general sibling: any p after .sibling-start */
+      .sibling-start ~ p { color: #7c3aed; }
+
+      /* attribute selectors examples */
+      a[href^="https"] { color: #0b6e4f; }
+      a[href$=".com"] { font-weight: 700; }
+      a[data-note*="special"] { background: #fff7ed; padding: 2px 4px; border-radius: 4px; }
+
+      /* pseudo-classes */
+      li:first-child { font-weight: 700; }
+      li:nth-child(2) { color: #7c3aed; }
+      input:focus { outline: 2px solid #60a5fa; }
+      input:disabled { opacity: 0.5; }
+
+      /* pseudo-elements */
+      .after-note::after { content: " (note)"; color: #6b7280; font-size: 0.9em; }
+      p::first-line { text-transform: capitalize; }
+      .placeholder-input::placeholder { color: #94a3b8; }
+
+      /* :not example */
+      li:not(.skip) { margin-bottom: 6px; }
+
+      /* small responsive tweak */
+      @media (max-width:600px){ body{padding:14px} h1{font-size:22px} }
+    </style>
+  </head>
+  <body>
+    <h1>CSS Selectors & Fonts — Beginner Reference</h1>
+    <p id="intro">This page shows common CSS selectors, how they work, and a short example for each. Fonts are loaded from Google Fonts and applied where shown.</p>
+
+    <h2>Quick reference</h2>
+    <table style="border-collapse:collapse;width:100%;max-width:900px;margin-bottom:16px;">
+      <thead>
+        <tr>
+          <th style="text-align:left;padding:8px;border-bottom:2px solid #e6eef6;">Selector</th>
+          <th style="text-align:left;padding:8px;border-bottom:2px solid #e6eef6;">What it matches</th>
+          <th style="text-align:left;padding:8px;border-bottom:2px solid #e6eef6;">Example</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td style="padding:8px;vertical-align:top">Element</td>
+          <td style="padding:8px;vertical-align:top">All elements of that type, e.g., all &lt;h1&gt; tags</td>
+          <td style="padding:8px;vertical-align:top"><code>h1 { color: red; }</code></td>
+        </tr>
+        <tr>
+          <td style="padding:8px;vertical-align:top">ID</td>
+          <td style="padding:8px;vertical-align:top">A single unique element with that id</td>
+          <td style="padding:8px;vertical-align:top"><code>#intro { font-style: italic; }</code></td>
+        </tr>
+        <tr>
+          <td style="padding:8px;vertical-align:top">Class</td>
+          <td style="padding:8px;vertical-align:top">Any element with that class (reusable)</td>
+          <td style="padding:8px;vertical-align:top"><code>.code { font-family: monospace; }</code></td>
+        </tr>
+        <tr>
+          <td style="padding:8px;vertical-align:top">Descendant</td>
+          <td style="padding:8px;vertical-align:top">Matches elements inside another, e.g., <code>section p</code></td>
+          <td style="padding:8px;vertical-align:top"><code>section.card p { color: #123; }</code></td>
+        </tr>
+        <tr>
+          <td style="padding:8px;vertical-align:top">Child</td>
+          <td style="padding:8px;vertical-align:top">Matches only direct children, e.g., <code>.controls &gt; button</code></td>
+          <td style="padding:8px;vertical-align:top"><code>.controls &gt; button { margin-right: 8px; }</code></td>
+        </tr>
+        <tr>
+          <td style="padding:8px;vertical-align:top">Attribute</td>
+          <td style="padding:8px;vertical-align:top">Matches elements with an attribute, e.g., <code>input[type="text"]</code></td>
+          <td style="padding:8px;vertical-align:top"><code>input[type="text"] { padding: 8px; }</code></td>
+        </tr>
+        <tr>
+          <td style="padding:8px;vertical-align:top">Pseudo-class</td>
+          <td style="padding:8px;vertical-align:top">Matches element state, like <code>:hover</code></td>
+          <td style="padding:8px;vertical-align:top"><code>a:hover { text-decoration: underline; }</code></td>
+        </tr>
+        <tr>
+          <td style="padding:8px;vertical-align:top">Pseudo-element</td>
+          <td style="padding:8px;vertical-align:top">Creates virtual elements like <code>::before</code></td>
+          <td style="padding:8px;vertical-align:top"><code>.label::before { content: ''; }</code></td>
+        </tr>
+      </tbody>
+    </table>
+
+    <section class="card" data-state="active">
+      <h2 class="label">Element, ID, and Class — Example</h2>
+      <p>Element selector (h1) uses a serif font and red color.</p>
+      <p id="note">This paragraph shows the ID selector (#note).</p>
+      <p>Class example: <span class="code">const x = 10;</span></p>
+    </section>
+
+    <section class="card">
+      <h2 class="label">Descendant, Child & Attribute — Example</h2>
+      <p>This paragraph is styled by the descendant selector <code>section.card p</code>.</p>
+      <p class="inline">Inline element example: flows with text.</p>
+      <p class="inline-block">Inline-block example: behaves like inline but has box properties.</p>
+      <p class="block">Block example: takes full width.</p>
+      <p>Try the input: <input type="text" placeholder="Type here" /></p>
+    </section>
+
+    <section class="card">
+      <h2 class="label">Pseudo-class & Pseudo-element — Example</h2>
+      <p>Hover the link to see <code>:hover</code>: <a href="#">Hover link</a></p>
+      <p class="label after-note">This text shows a dot via <code>::before</code> and an <code>::after</code> note.</p>
+      <h3>Sibling selectors</h3>
+      <p class="sibling-start">Start sibling here (this sets color for later siblings).</p>
+      <p>See this general sibling colored by <code>~</code>.</p>
+      <h3>Adjacent sibling</h3>
+      <p>Paragraph immediately after the above h3 is styled with <code>h3 + p</code>.</p>
+      <h3>Text decorations</h3>
+      <p class="underline">Underlined text</p>
+      <p class="overline">Overlined text</p>
+      <p class="linethrough">Line-through text</p>
+      <h3>Transformations & casing</h3>
+      <p class="text-upper">Uppercase text</p>
+      <p class="text-cap">capitalized text</p>
+      <p class="text-smallcaps">small caps text</p>
+      <h3>Pseudo examples</h3>
+      <p class="first-letter">first letter is bigger</p>
+      <p>First line example will show capitalization on the first line of this paragraph. It will be capitalized by <code>::first-line</code>.</p>
+      <h3>Attribute, :not, :nth-child, :first-child</h3>
+      <ul>
+        <li>Item one (first-child)</li>
+        <li>Item two (nth-child(2))</li>
+        <li class="skip">Item three (skipped by <code>:not(.skip)</code>)</li>
+        <li>Item four</li>
+      </ul>
+      <h3>Form states</h3>
+      <p><input type="text" placeholder="Focus me" /></p>
+      <p><input type="text" placeholder="Disabled input" disabled /></p>
+      <h3>Attribute selectors</h3>
+      <p><a href="https://example.com">https link styled by ^="https"</a></p>
+      <p><a href="https://example.org" data-note="special">Contains attribute *="special" example</a></p>
+    </section>
+  </body>
+</html>

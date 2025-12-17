@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SALEFORCE UI</title>
+    <link
+    href="https://cdn.jsdelivr.net/npm/remixicon@4.5.0/fonts/remixicon.css"
+    rel="stylesheet"/>
+    <style>
+         *{
+        margin: 0%;
+        padding: 0%;
+        box-sizing: border-box;
+        font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+    }
+    html, body{
+        height: 100%;
+        width: 100%;
+        background:  powderblue;
+    }
+    #main{
+        height: 100%;
+        width: 100%;
+    }
+    #header{
+       
+        height: 10%;
+        width: 100%;
+        position:fixed;
+        display: flex;
+        align-items: center;
+        justify-content:space-evenly;
+        background-color: white;
+    }
+    #logo{
+        height: 70%;
+        margin-left: 30px;
+    }
+    .texts{
+        margin: 20px;
+        color: rgb(5, 5, 153);
+        display: flex;
+        font-size: medium;
+        text-align: left;
+    }
+    #pro{ 
+        text-align:left;
+    }
+      #pro1{ 
+        text-align:left;
+    }
+      #pro2{ 
+        text-align:left;
+    }
+      #pro3{ 
+        text-align:left;
+    }
+      #pro4{ 
+        text-align:left;
+    }
+      #pro5{ 
+        text-align:left;
+    }
+    .texts:hover{
+         color: rgb(8, 182, 240);
+    }
+    #contactdetails{
+        margin-left: 40px;
+        color: rgb(5, 5, 153);
+        text-align: right;
+
+    }
+    .icons{
+        padding: 10px;
+        border-radius: 50%;
+        text-align: right;
+    }
+    .icons:hover{
+         background: lightblue;
+    }
+    #login{
+        display: flex;
+          padding: 10px;
+        border-radius: 50px; 
+        text-align:right;
+    }
+    #login:hover{
+         background: lightblue;
+    }
+    #try{
+        background: green;
+        padding: 10px 20px;
+        color: white;
+        text-align:right ;
+        
+    }
+        #try:hover{
+        background: rgb(1, 50, 1);
+        padding: 10px 20px;
+        color: white;}
+    #logo img{
+        width: 100%;
+        height: 100%;
+        object-fit:cover ;
+    }
+    #fakeheader{
+        background-color:white;
+        height: 10%;
+        width: 100%;
+    }
+    #page1{
+         height: 90%;
+         width: 100%;
+         background: rgb(237, 232, 231);   
+    }
+    #strip{ 
+        width: 100%;
+        height: 8%;
+        background: rgb(85, 85, 212);
+        color: white;
+        align-items: center;
+        display: flex;
+        justify-content: center;
+        
+    }
+    #content{ 
+        width: 100%;
+        height: 76%;
+        background:rgb(241, 234, 234);
+        display: flex;
+    }
+    #box1{
+        height: 90%;
+        width: 50%;
+        background: white;
+        margin :10px;
+        box-shadow: lightblue;
+        border-radius: 5px;
+       
+    }
+       
+    #box2{
+        height: 90%;
+        width: 50%;
+        background: white;
+        margin :10px;
+        box-shadow: lightblue;
+        border-radius: 5px;
+        
+    }
+    #heading{
+        width: 100%;
+        height: 16%;
+        font-weight: 600%;
+        color:rgb(11, 11, 130);
+        align-items: center;
+        display: flex;
+        justify-content: center;
+        background: white;
+    }
+    #box1 h1{
+        font-weight: 600;
+        color: rgb(3, 54, 90);
+        font-size: 50px ;
+        margin:30px 10px;   
+    }
+    #box1 p{
+        font-size: x-large;
+        margin: 30px 10px;
+        font-weight: lighter;
+    }
+    #buttons{
+        display: flex;
+    }
+    
+    #button2{
+        width: 23%;
+        margin: 10px;
+        padding: 10px 20px;
+        color: rgb(50, 160, 200);
+        border:1px solid lightblue;
+        border-radius: 5px;
+    }
+    #button2:hover{
+        background-color: lightblue;
+        color:rgb(4, 75, 99) ;
+        border-color:rgb(4, 75, 99) ;
+    }
+    #strip u{ 
+        font-weight: lighter;
+        margin: 30px;
+    }
+    #card{
+        width: 95%;
+        height: 75%;
+       
+        display: flex;
+        justify-content: center;
+        border-radius: 5px;
+         margin: 30px 10px;
+        overflow: hidden;
+        align-items: center;
+       
+    }
+    #card video{
+        height: 100%;
+    }
+    #ters{
+         width: 95%;
+        height: 10%;
+         border: solid rgb(219, 219, 234);
+        display: flex;
+        justify-content: center;
+        border-radius: 5px;
+         margin: 30px 10px;
+        overflow: hidden;
+        align-items: center;
+        color: rgb(50, 160, 200);
+
+    }
+    #page2{
+         height: 90%;
+         width: 100%;
+         background: rgb(164, 200, 171); 
+        
+    }
+    </style>
+</head>
+<body> 
+      <div id="main">
+        <div id="header">
+            <div id="logo"><img src="https://a.sfdcstatic.com/shared/images/c360-nav/salesforce-with-type-logo.svg" alt=""></div>
+            <div id="pro" class="texts"><p>Products</p></div>
+            <div  id="pro1" class="texts"><p>Industries</p></div>
+            <div  id="pro2" class="texts"><p>Costumers</p></div>
+            <div  id="pro3" class="texts"><p>Learnings</p></div>
+            <div  id="pro4"  class="texts"><p>Support</p></div>
+            <div  id="pro5"  class="texts"><p>More <i class="ri-arrow-down-s-line"></i></p><p></p></div>
+            <div id="contactdetails">
+              <P style="text-align: center;"><u>Contact Us</u> </P>
+              <P></P>0000-000-0000</P>
+            </div>
+            <div class="icons"><i class="ri-search-line"></i></div>
+            <div class="icons"><i class="ri-global-line"></i></div>
+            <div id="login"><i class="ri-user-3-fill"></i><p>Login</p></div>
+            <div id="try">Try For Free</div>
+        </div> 
+        <div id="fakeheader"></div> 
+        <div id="page1">
+            <div id="strip"><p> JUST ANNOUNCED: See why Gartener recognised Salesforce as a  Leader in Costumer Data Platforms. <u> Read the Reports</u></p></div>
+            <div id="content">
+                <div id="box1">
+                 <h1>Try Salesforc Starter Suite for free</h1>
+                 <p>Lorem ipsum dolor sit amet consectetur, adipisicing elit. Animi, minima sequi. Impedit laboriosam debitis rem molestiae, sed dignissimos minima quia!</p>
+                 <div id="buttons">
+                    <div id="button1">Start Free Trial</div>
+                    <div id="button2">Watch Demo</div>
+                 </div>    
+                </div>
+                <div id="box2">
+                    <div id="card"> <video controls autoplay preload>
+        <source src="VIDEO.mp4" type="video/mp4">
+    </video></div>
+               <div id="ters"><h3>Lorem ipsum dolor sit amet consectetur Utkarsh .</h3></div>
+                </div>
+            </div>
+            <div id="heading"><h1>Learn what Salesforce products can do for you .</h1></div>
+        </div>
+        <div id="page2"></div>
+
+      </div>
+    
+</body>
+</html>
